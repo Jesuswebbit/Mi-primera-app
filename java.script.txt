@@ -1,0 +1,35 @@
+function actualizarReloj() {
+    const ahora = new Date();
+
+    // Hora
+    let horas = ahora.getHours();
+    let minutos = ahora.getMinutes();
+    let segundos = ahora.getSeconds();
+
+    horas = horas < 10 ? "0" + horas : horas;
+    minutos = minutos < 10 ? "0" + minutos : minutos;
+    segundos = segundos < 10 ? "0" + segundos : segundos;
+
+    const horaTexto = `${horas}:${minutos}:${segundos}`;
+
+    // Fecha
+    const dias = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+    const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                   "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+    const diaSemana = dias[ahora.getDay()];
+    const dia = ahora.getDate();
+    const mes = meses[ahora.getMonth()];
+    const año = ahora.getFullYear();
+
+    const fechaTexto = `${diaSemana}, ${dia} de ${mes} de ${año}`;
+
+    document.getElementById("hora").textContent = horaTexto;
+    document.getElementById("fecha").textContent = fechaTexto;
+}
+
+// Actualiza cada segundo
+setInterval(actualizarReloj, 1000);
+
+// Ejecutar inmediatamente
+actualizarReloj();
